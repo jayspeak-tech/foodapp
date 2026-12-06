@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/pages/bottom_nav.dart';
-// ignore: unused_import
-import 'package:myapp/pages/onboarding.dart';
-
+import 'package:myapp/pages/auth/login.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,7 +32,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: BottomNav()
+      home: const LoginScreen(),
     );
   }
 }

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/Widgets/my_button.dart';
+import 'package:myapp/pages/auth/signup.dart';
 
-class SignupScreen extends StatefulWidget {
-  const SignupScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
-  State<SignupScreen> createState() => _SignupScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _SignupScreenState extends State<SignupScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool obscure = true;
@@ -19,19 +21,20 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  void signUp() {
+  void login() {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
     if (email.isEmpty || password.length < 6) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Enter an email and a password of 6+ characters")),
+        SnackBar(
+          content: Text("Enter an email and a password of 6+ characters"),
+        ),
       );
       return;
     }
 
     // TODO: call your backend (Supabase or your Rust API) here
-    print("Sign up: $email");
   }
 
   @override
@@ -44,7 +47,7 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             children: [
               Image.asset(
-                "assets/6343825.jpg",
+                "images/6343825.jpg",
                 width: double.maxFinite,
                 height: 300,
                 fit: BoxFit.cover,
@@ -78,14 +81,29 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
               SizedBox(height: 20),
-
               SizedBox(
                 width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: signUp,
-                  child: Text("Sign Up"),
-                ),
+                child: MyButton(onTap: login, buttontext: "Login"),
+              ),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text("Don't have an account?",
+                  style: TextStyle(fontSize: 18),
+              ), 
+              GestureDetector(
+                      onTap: () {
+                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => SignupScreen()));
+                      },
+                    child: Text(
+                      "Sign Up Here", style: TextStyle(fontSize: 18,
+                        color: Colors.blue,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: -1),
+                      ),
+                  ),
+                ],
               ),
             ],
           ),

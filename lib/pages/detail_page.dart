@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:your_app_name/models/item.dart';
+import 'package:myapp/model/food_model.dart';
 
 class DetailPage extends StatefulWidget {
   const DetailPage({super.key});
 
 
 @override
-State<DetailPage> createState() => _DetailsPageState();
+State<DetailPage> createState() => _DetailPageState();
 }
 
 class _DetailPageState extends State<DetailPage> {
   @override
-  Wideget build(BuildContext context) {
+  Widget build(BuildContext context) {
     return Scaffold();
   }
 }
