@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/pages/auth/login.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  var supabase = await Supabase.initialize(
+    url: 'https://xksyfpmrfgkoctbljxoi.supabase.co',
+    publishableKey: 'sb_publishable_3qeFOvO8S01JSKm_9UdGqQ_9QE4rH7n',
+  );
   runApp(const MyApp());
 }
 

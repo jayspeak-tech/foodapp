@@ -14,5 +14,7 @@ category browsing, and bottom navigation screens.
 
 ## Current Change
 
-- Repair the malformed `SizedBox` and row nesting in `lib/pages/signup.dart`.
-- Wire the sign-up button to the `signUp` method.
+- Repair the signup flow in `lib/pages/auth/signup.dart`.
+- Wire the sign-up button to `_signUp`.
+- Use `Supabase.instance.client.auth.signUp`.
+- Validate input before signup and guard context use after async work.
