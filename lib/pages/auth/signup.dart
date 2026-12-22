@@ -1,9 +1,8 @@
-// ignore_for_file: unused_element
 
 import 'package:flutter/material.dart';
 import 'package:myapp/Widgets/my_button.dart';
 import 'package:myapp/pages/auth/login.dart';
-import "package:myapp/Widgets/snack_bar.dart";
+import 'package:myapp/Widgets/snack_bar.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -16,7 +15,10 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+
   bool obscure = true;
+  bool isLoading = false;
+
   @override
   void dispose() {
     emailController.dispose();
@@ -28,7 +30,10 @@ class _SignupScreenState extends State<SignupScreen> {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
-    if (email.isEmpty || !email.contains("@") || password.length < 6) {
+    // Validate email and password
+    if (email.isEmpty ||
+        !email.contains("@") ||
+        password.length < 6) {
       showSnackBar(
         context,
         "Please enter a valid email and password (min 6 characters)",
@@ -36,23 +41,46 @@ class _SignupScreenState extends State<SignupScreen> {
       return;
     }
 
+    // Start loading
+    setState(() {
+      isLoading = true;
+    });
+
     try {
+      // Supabase signup
       await Supabase.instance.client.auth.signUp(
         email: email,
         password: password,
       );
 
       if (!mounted) return;
+
       showSnackBar(
         context,
-        "Sign up successful! Please check your email for verification.",
+        "Sign up successful! Login with your account",
+      );
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => LoginScreen(),
+        ),
       );
     } catch (error) {
       if (!mounted) return;
+
       final message = error is AuthException
           ? error.message
           : "An unexpected error occurred";
+
       showSnackBar(context, "Sign up failed: $message");
+    } finally {
+      // Stop loading
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
     }
   }
 
@@ -62,7 +90,7 @@ class _SignupScreenState extends State<SignupScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               Image.asset(
@@ -71,26 +99,28 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 300,
                 fit: BoxFit.cover,
               ),
-              SizedBox(height: 20),
 
-              // email
+              const SizedBox(height: 20),
+
+              // Email field
               TextField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: "Email",
                   border: OutlineInputBorder(),
                 ),
               ),
-              SizedBox(height: 20),
 
-              // password
+              const SizedBox(height: 20),
+
+              // Password field
               TextField(
                 controller: passwordController,
                 obscureText: obscure,
                 decoration: InputDecoration(
                   labelText: "Password",
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
                     onPressed: () {
                       setState(() {
@@ -98,32 +128,47 @@ class _SignupScreenState extends State<SignupScreen> {
                       });
                     },
                     icon: Icon(
-                      obscure ? Icons.visibility_off : Icons.visibility,
+                      obscure
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                     ),
                   ),
                 ),
               ),
-              SizedBox(height: 20),
+
+              const SizedBox(height: 20),
+
+              // Signup button with loading indicator
               SizedBox(
                 width: double.infinity,
-                child: MyButton(onTap: _signUp, buttontext: "Sign Up"),
+                child: MyButton(
+                  onTap: _signUp,
+                  buttontext: "Sign Up",
+                  isLoading: isLoading,
+                ),
               ),
-              SizedBox(height: 20),
+
+              const SizedBox(height: 20),
+
+              // Login navigation
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
+                  const Text(
                     "Already have an account?",
                     style: TextStyle(fontSize: 18),
                   ),
+
                   GestureDetector(
                     onTap: () {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (_) => LoginScreen()),
+                        MaterialPageRoute(
+                          builder: (_) => LoginScreen(),
+                        ),
                       );
                     },
-                    child: Text(
+                    child: const Text(
                       "Login Here",
                       style: TextStyle(
                         fontSize: 18,
